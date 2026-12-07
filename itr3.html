@@ -25,16 +25,13 @@
     margin-top: 16px;
   }
 
-  /* A4 Auditor Print Layout & Bottom-Right Page Counter */
+  .print-page-footer {
+    display: none;
+  }
+
   @page {
     size: A4 portrait;
     margin: 12mm 14mm 16mm 14mm;
-    @bottom-right {
-      content: "Page " counter(page) " of " counter(pages);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9pt;
-      color: #333333;
-    }
   }
 
   @media print {
@@ -76,6 +73,17 @@
       page-break-inside: avoid;
       break-inside: avoid;
     }
+
+    .print-page-footer {
+      display: block;
+      position: fixed;
+      bottom: 4mm;
+      right: 14mm;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
+      color: #333333;
+      text-align: right;
+    }
   }
 </style>
 </head>
@@ -100,6 +108,8 @@
 
   <section id="outputSection"></section>
 </main>
+
+<div class="print-page-footer" aria-hidden="true">Page</div>
 
 <footer class="site-footer no-print">
   <p>All processing happens locally in your browser. No file is uploaded anywhere.</p>
