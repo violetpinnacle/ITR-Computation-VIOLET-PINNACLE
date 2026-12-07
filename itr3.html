@@ -24,6 +24,59 @@
     display: inline-block;
     margin-top: 16px;
   }
+
+  /* A4 Auditor Print Layout & Bottom-Right Page Counter */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      color: #333333;
+    }
+  }
+
+  @media print {
+    html, body {
+      width: 210mm;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .site-header,
+    .site-footer,
+    .no-print {
+      display: none !important;
+    }
+
+    #outputSection {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #printArea3.comp-sheet {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      font-size: 10pt !important;
+      line-height: 1.38 !important;
+    }
+
+    #printArea3 table,
+    #printArea3 tr,
+    #printArea3 .sign-block,
+    #printArea3 .bank-section {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
 </style>
 </head>
 <body>
