@@ -48,6 +48,8 @@ function head3(label, finalAmt, underlineCls) {
 
 function renderComputationITR3(parsed, computed) {
   const container = document.getElementById('outputSection');
+  if (!container) return;
+
   const fullName = `${parsed.personal.firstName} ${parsed.personal.surName}`.trim().toUpperCase() || 'N/A';
 
   const ayStart = parseInt(parsed.filing.assessmentYear, 10) || 2026;
@@ -213,4 +215,3 @@ function renderComputationITR3(parsed, computed) {
     </div>
   `;
 }
-```[cite: 12]
