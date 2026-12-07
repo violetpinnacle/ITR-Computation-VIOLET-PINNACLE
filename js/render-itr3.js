@@ -1,4 +1,4 @@
-// Renders the ITR-3 computation sheet in the clean "Statement of Income"
+// Renders the ITR-3 computation sheet in the clean A4 "Statement of Income"
 // layout without firm/consultant branding or sensitive ID digits.
 
 function fmt3(num) {
@@ -71,33 +71,41 @@ function renderComputationITR3(parsed, computed) {
   const bankRows = parsed.banks.length > 0
     ? parsed.banks.map(b => `
         <tr>
-          <td style="padding:4px 6px;border-bottom:1px solid #e5e5e5;">${b.bankName}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e5e5e5;">${b.accountNo}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e5e5e5;">${b.ifsc}</td>
-          <td style="padding:4px 6px;border-bottom:1px solid #e5e5e5;">${b.accountType}${b.useForRefund ? ' (Refund)' : ''}</td>
+          <td style="padding:5px 6px;border-bottom:1px solid #dcdcdc;">${b.bankName}</td>
+          <td style="padding:5px 6px;border-bottom:1px solid #dcdcdc;">${b.accountNo}</td>
+          <td style="padding:5px 6px;border-bottom:1px solid #dcdcdc;">${b.ifsc}</td>
+          <td style="padding:5px 6px;border-bottom:1px solid #dcdcdc;">${b.accountType}${b.useForRefund ? ' (Refund)' : ''}</td>
         </tr>
       `).join('')
     : `<tr><td colspan="4" style="padding:6px;text-align:center;color:#666;">No bank account details in return</td></tr>`;
 
   const firmNote = parsed.firms.length > 0
-    ? `<div style="margin-top:16px;font-size:0.8rem;color:#333;">
-        <strong>Firm Share of Profit (Schedule IF — Exempt u/s 10(2A)):</strong>
+    ? `<div style="margin-top:14px;font-size:0.82rem;color:#222;">
+        <strong>Firm Share of Profit (Schedule IF &mdash; Exempt u/s 10(2A)):</strong>
         ${parsed.firms.map(f => `${f.firmName} (${fmt3(f.profitShareAmt)})`).join('; ')}
        </div>`
     : '';
 
   container.innerHTML = `
-    <div class="comp-sheet" id="printArea3">
+    <div class="comp-sheet" id="printArea3" style="max-width:794px;margin:24px auto;padding:28px 34px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,0.08);">
       <div class="ay-box-wrap"><div class="ay-box">A.Y.&nbsp;&nbsp;&nbsp;${ayLabel}</div></div>
 
-      <table class="info-grid">
+      <table class="info-grid" style="width:100%;table-layout:fixed;margin-bottom:14px;">
+        <colgroup>
+          <col style="width:14%;">
+          <col style="width:2%;">
+          <col style="width:38%;">
+          <col style="width:18%;">
+          <col style="width:2%;">
+          <col style="width:26%;">
+        </colgroup>
         <tr>
-          <td class="lbl">Name</td><td class="colon">:</td><td class="val">${fullName}</td>
+          <td class="lbl">Name</td><td class="colon">:</td><td class="val"><strong>${fullName}</strong></td>
           <td class="lbl">Previous Year</td><td class="colon">:</td><td class="val">${pyLabel}</td>
         </tr>
         <tr>
-          <td class="lbl">Address</td><td class="colon">:</td><td class="val">${parsed.personal.address || '-'}</td>
-          <td class="lbl">PAN</td><td class="colon">:</td><td class="val">${parsed.personal.pan || '-'}</td>
+          <td class="lbl" style="vertical-align:top;">Address</td><td class="colon" style="vertical-align:top;">:</td><td class="val" style="vertical-align:top;padding-right:12px;">${parsed.personal.address || '-'}</td>
+          <td class="lbl" style="vertical-align:top;">PAN</td><td class="colon" style="vertical-align:top;">:</td><td class="val" style="vertical-align:top;"><strong>${parsed.personal.pan || '-'}</strong></td>
         </tr>
         <tr>
           <td class="lbl"></td><td></td><td class="val"></td>
@@ -114,11 +122,21 @@ function renderComputationITR3(parsed, computed) {
       </table>
 
       <div class="statement-banner">Statement of Income (ITR-3)</div>
-      <table class="col-headers">
+      <table class="col-headers" style="width:100%;table-layout:fixed;">
+        <colgroup>
+          <col style="width:68%;">
+          <col style="width:16%;">
+          <col style="width:16%;">
+        </colgroup>
         <tr><td></td><td class="amt mid">Rs.</td><td class="amt final">Rs.</td></tr>
       </table>
 
-      <table class="income-table">
+      <table class="income-table" style="width:100%;table-layout:fixed;">
+        <colgroup>
+          <col style="width:68%;">
+          <col style="width:16%;">
+          <col style="width:16%;">
+        </colgroup>
         ${parsed.income.salaryIncome !== 0 ? head3('Income from Salary', parsed.income.salaryIncome) : ''}
         ${parsed.income.hpIncome !== 0 ? head3('Income from House Property', parsed.income.hpIncome) : ''}
 
@@ -181,9 +199,9 @@ function renderComputationITR3(parsed, computed) {
         </tr>
       </table>
 
-      <div style="margin-top:22px;">
+      <div class="bank-section" style="margin-top:20px;">
         <div style="font-weight:bold;font-size:0.85rem;margin-bottom:6px;">Bank Accounts in India</div>
-        <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
           <thead>
             <tr style="background:#f5f6fa;">
               <th style="border-top:1px solid #000;border-bottom:1px solid #000;text-align:left;padding:5px 6px;">Bank Name</th>
@@ -200,12 +218,15 @@ function renderComputationITR3(parsed, computed) {
 
       ${firmNote}
 
-      <div class="sign-block">
+      <div class="sign-block" style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:46px;">
         <div class="sign-left">
           <div>Date&nbsp;: ${fmtDate3(parsed.verification.date)}</div>
           <div>Place : ${parsed.verification.place || '-'}</div>
         </div>
-        <div class="sign-right">(${fullName})</div>
+        <div class="sign-right" style="text-align:right;">
+          <div><strong>(${fullName})</strong></div>
+          <div style="font-size:0.78rem;font-weight:normal;margin-top:2px;">Assessee</div>
+        </div>
       </div>
     </div>
 
