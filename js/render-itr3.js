@@ -59,6 +59,9 @@ function renderComputationITR3(parsed, computed) {
     ? 'Resident'
     : (parsed.filing.residentialStatus || 'Resident');
 
+  const cumulativeTotalIncome =
+    (Number(parsed.income.totalIncome) || 0) + (Number(parsed.income.netAgriIncome) || 0);
+
   const osDetailRows = parsed.otherSources.items
     .map(item => row3(item.nature, item.amount, null, { indent2: true, skipZero: true }))
     .join('');
@@ -142,13 +145,14 @@ function renderComputationITR3(parsed, computed) {
         ${row3('Part C Deductions', parsed.income.dedPartC, null, { indent2: true, skipZero: true })}
         ${parsed.income.totalDeductions > 0 ? row3('Total Chapter VI-A Deductions', parsed.income.totalDeductions, parsed.income.totalDeductions, { bold: true, midUnderline: 'u-single' }) : ''}
 
+        ${parsed.income.netAgriIncome > 0 ? row3('Net Agricultural Income (Exempt / Rate Purpose)', parsed.income.netAgriIncome, null, { italic: true }) : ''}
+
         <tr class="head-row">
           <td class="desc"><span class="bullet">&#9632;</span><span class="head-text bold">Total Income</span></td>
           <td class="amt mid"></td>
-          <td class="amt final u-double bold">${fmt3(parsed.income.totalIncome)}</td>
+          <td class="amt final u-double bold">${fmt3(cumulativeTotalIncome)}</td>
         </tr>
 
-        ${parsed.income.netAgriIncome > 0 ? row3('Net Agricultural Income (for rate purpose)', parsed.income.netAgriIncome, null, { italic: true }) : ''}
         ${computed.normalTaxOnAggr > 0 && parsed.income.netAgriIncome > 0 ? row3('Tax on Aggregate Income (Total + Agri)', null, computed.normalTaxOnAggr) : ''}
         ${computed.rebateOnAgri > 0 ? row3('Less: Rebate on Agricultural Income', null, computed.rebateOnAgri) : ''}
         ${row3('Tax on Total Income', null, computed.taxOnTotalInc)}
@@ -209,3 +213,4 @@ function renderComputationITR3(parsed, computed) {
     </div>
   `;
 }
+```[cite: 12]
